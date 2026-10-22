@@ -1,0 +1,107 @@
+### Создать пользователя 1 (201)
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{ "name": "Антипов Александр", "email": "antipov@mail.ru" }
+
+### Создать пользователя 2 (201)
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{ "name": "Краснов Никита", "email": "krasnoesolnce@mail.ru" }
+
+### Создать вольер (201)
+POST http://localhost:8080/api/enclosures
+Content-Type: application/json
+
+{ "allowedSpecies": ["кошка"], "capacity": 2 }
+
+### Создать животное в вольере (201) - статус всегда IN_SHELTER
+POST http://localhost:8080/api/animals
+Content-Type: application/json
+
+{ "name": "Барсик", "species": "кошка", "age": 2, "enclosureId": 1 }
+
+### Собака в кошачий вольер (400)
+POST http://localhost:8080/api/animals
+Content-Type: application/json
+
+{ "name": "Шарик", "species": "собака", "age": 3, "enclosureId": 1 }
+
+### Все животные (200)
+GET http://localhost:8080/api/animals
+
+### Изменить животное (200)
+PATCH http://localhost:8080/api/animals/1
+Content-Type: application/json
+
+{ "age": 3 }
+
+### Заявка от пользователя 1 (201) - статус PENDING
+POST http://localhost:8080/api/adoption-applications
+Content-Type: application/json
+
+{ "animalId": 1, "applicantId": 1 }
+
+### Заявка от пользователя 2 (201)
+POST http://localhost:8080/api/adoption-applications
+Content-Type: application/json
+
+{ "animalId": 1, "applicantId": 2 }
+
+### Акт по неодобренной заявке (409)
+POST http://localhost:8080/api/animal-handover-records
+Content-Type: application/json
+
+{ "applicationId": 1 }
+
+### Одобрить заявку 1 (200) - животное RESERVED, заявка 2 отклонится сама
+PATCH http://localhost:8080/api/adoption-applications/1
+Content-Type: application/json
+
+{ "status": "APPROVED" }
+
+### Все заявки (200) - у второй статус REJECTED
+GET http://localhost:8080/api/adoption-applications
+
+### Составить акт передачи (201) - дату подготовки ставит сервер
+POST http://localhost:8080/api/animal-handover-records
+Content-Type: application/json
+
+{ "applicationId": 1 }
+
+### Подтвердить акт (200) - дату подтверждения ставит сервер, животное ADOPTED
+PATCH http://localhost:8080/api/animal-handover-records/1
+Content-Type: application/json
+
+{ "status": "CONFIRMED" }
+
+### Животное (200) - placementStatus ADOPTED, вольер освободился
+GET http://localhost:8080/api/animals/1
+
+### Удалить подтверждённый акт (409)
+DELETE http://localhost:8080/api/animal-handover-records/1
+
+### Изменить вольер (200)
+PATCH http://localhost:8080/api/enclosures/1
+Content-Type: application/json
+
+{ "allowedSpecies": ["кошка", "собака"], "capacity": 3 }
+
+### Удалить пользователя 1 (204) - удалятся его заявка и акт
+DELETE http://localhost:8080/api/users/1
+
+### Актов не осталось (200, [])
+GET http://localhost:8080/api/animal-handover-records
+
+### Удалить животное (204) - удалятся оставшиеся заявки на него
+DELETE http://localhost:8080/api/animals/1
+
+### Заявок не осталось (200, [])
+GET http://localhost:8080/api/adoption-applications
+
+### Удалить вольер (204)
+DELETE http://localhost:8080/api/enclosures/1
+
+### Несуществующее животное (404)
+GET http://localhost:8080/api/animals/1

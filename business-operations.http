@@ -1,0 +1,14 @@
+### Операция 1: размещение животного в вольере (меняет животное и проверяет состояние вольера)
+POST http://localhost:8080/api/operations/animals/1/place/1
+
+### Операция 2: одобрение заявки (меняет заявку, животное и конкурирующие заявки)
+POST http://localhost:8080/api/operations/applications/1/approve
+
+### Операция 3: отклонение заявки (пример для заявки со статусом PENDING)
+POST http://localhost:8080/api/operations/applications/2/reject
+
+### Операция 4: подготовка акта передачи (только для одобренной заявки)
+POST http://localhost:8080/api/operations/applications/1/prepare-handover
+
+### Операция 5: подтверждение передачи (меняет акт и животное, освобождает вольер)
+POST http://localhost:8080/api/operations/handovers/1/confirm
